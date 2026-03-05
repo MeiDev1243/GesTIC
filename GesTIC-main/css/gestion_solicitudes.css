@@ -1,0 +1,279 @@
+/* gestion_solicitudes.css - Estilos específicos para gestión de solicitudes */
+
+/* Header de pestañas */
+.tabs-header {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #e5e7eb;
+    padding-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+/* Estilos para pestañas */
+.tab-button {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    font-family: inherit;
+}
+
+.tab-button.active {
+    background: #2FBFDE;
+    color: white;
+    border-color: #2FBFDE;
+}
+
+.tab-button:hover:not(.active) {
+    background: #e2e8f0;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Estilos para items de solicitud */
+.solicitud-item {
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    border-left: 4px solid #3b82f6;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.solicitud-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.solicitud-item.recursos {
+    border-left-color: #8b5cf6;
+}
+
+.solicitud-item.robotica {
+    border-left-color: #f59e0b;
+}
+
+.solicitud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.solicitud-info h4 {
+    margin: 0 0 8px 0;
+    color: #1e293b;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.solicitud-info p {
+    margin: 0;
+    color: #64748b;
+    line-height: 1.4;
+    font-size: 13px;
+}
+
+.proposito {
+    margin: 10px 0 0 0 !important;
+    color: #475569 !important;
+    padding: 8px;
+    background: rgba(255,255,255,0.7);
+    border-radius: 4px;
+    border-left: 3px solid #2FBFDE;
+}
+
+.solicitud-meta {
+    text-align: right;
+    color: #64748b;
+    font-size: 11px;
+    min-width: 100px;
+    flex-shrink: 0;
+}
+
+.solicitud-actions {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.solicitud-observaciones {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 13px;
+    font-family: inherit;
+}
+
+/* Estados de stock */
+.stock-insuficiente {
+    color: #dc2626;
+    font-size: 11px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.stock-ok {
+    color: #059669;
+    font-size: 11px;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* Badges para estados */
+.badge-estado {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+    display: inline-block;
+    margin-left: 8px;
+}
+
+.badge-pendiente {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-aprobada {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.badge-rechazada {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Contadores de pestañas */
+.tab-counter {
+    background: rgba(255,255,255,0.2);
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 11px;
+    margin-left: 5px;
+}
+
+.tab-button.active .tab-counter {
+    background: rgba(255,255,255,0.3);
+}
+
+/* Estados vacíos */
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #64748b;
+}
+
+.empty-state i {
+    font-size: 2.5em;
+    color: #10b981;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    margin: 0 0 10px 0;
+    color: #374151;
+    font-size: 18px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .tabs-header {
+        flex-direction: column;
+    }
+    
+    .tab-button {
+        justify-content: center;
+    }
+    
+    .solicitud-header {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .solicitud-meta {
+        text-align: left;
+        width: 100%;
+    }
+    
+    .solicitud-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .solicitud-observaciones {
+        margin-bottom: 10px;
+    }
+    
+    .tab-button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .solicitud-item {
+        padding: 15px;
+    }
+    
+    .solicitud-info h4 {
+        font-size: 14px;
+    }
+    
+    .solicitud-info p {
+        font-size: 12px;
+    }
+}
+
+/* Animaciones */
+.solicitud-item {
+    animation: slideInUp 0.3s ease;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
